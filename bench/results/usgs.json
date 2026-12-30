@@ -1,0 +1,29 @@
+{
+  "source": "USGS Earthquake Catalog (ComCat)",
+  "year": 2024,
+  "minimum": 2.5,
+  "rows": 24954,
+  "requests": [
+    {
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2024-01-01&endtime=2024-04-01&minmagnitude=2.5&orderby=time-asc&eventtype=earthquake",
+      "rows": 6265,
+      "sha256": "b92833ecd091c1e8db9ac7e5ce22d66cf923ae604d60f6d6f13f927340a35eb7"
+    },
+    {
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2024-04-01&endtime=2024-07-01&minmagnitude=2.5&orderby=time-asc&eventtype=earthquake",
+      "rows": 6391,
+      "sha256": "61e776a5a1707238d5a2daf4800f6206ecb786ec94ee99b3101220456292694f"
+    },
+    {
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2024-07-01&endtime=2024-10-01&minmagnitude=2.5&orderby=time-asc&eventtype=earthquake",
+      "rows": 5846,
+      "sha256": "7530911b5dba296e440bb85926e116ae98d9323f7e114fc32677a581cb3121cb"
+    },
+    {
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2024-10-01&endtime=2025-01-01&minmagnitude=2.5&orderby=time-asc&eventtype=earthquake",
+      "rows": 6452,
+      "sha256": "e0c974d06c3172691fa206f575f53e9d0b126a7164e81557ee97eb16ff4d70d3"
+    }
+  ],
+  "sha256": "72b71082adcb05d833ee177bcda28a77eb01d2670638c5c5ccf3dde72d890c77"
+}

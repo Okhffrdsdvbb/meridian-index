@@ -32,5 +32,7 @@ if(BUILD_TESTING)
   if(Python3_Interpreter_FOUND)
     add_test(NAME independent-oracle COMMAND ${Python3_EXECUTABLE}
       ${CMAKE_CURRENT_SOURCE_DIR}/tests/oracle.py $<TARGET_FILE:meridian-cli>)
+    add_test(NAME offline-demo COMMAND ${Python3_EXECUTABLE}
+      ${CMAKE_CURRENT_SOURCE_DIR}/tests/demo_test.py $<TARGET_FILE:meridian-cli>)
   endif()
 endif()

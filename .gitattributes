@@ -2,3 +2,4 @@
 *.png binary
 *.jpg binary
 *.mri binary
+*.gz binary

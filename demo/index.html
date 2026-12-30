@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Meridian · Earthquake explorer</title>
+  <link rel="icon" href="/globe.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><ellipse cx="24" cy="24" rx="10" ry="21"/><path d="M3 24H45M24 3V45"/></svg>Meridian</div>
+    <span class="kicker">Query lab</span>
+    <span class="data">2024 &nbsp; / &nbsp; USGS ComCat</span>
+  </header>
+  <main>
+    <div class="heading"><h1>Earthquakes in space and time</h1><span id="status" role="status">Opening catalog…</span></div>
+    <div class="layout">
+      <section class="map">
+        <div class="mapbar">
+          <span id="coords">Select a point</span>
+          <div id="presets">
+            <button data-x="121.56" data-y="24">Taiwan</button>
+            <button data-x="-150" data-y="62">Alaska</button>
+            <button data-x="179.9" data-y="-18">Date line</button>
+          </div>
+        </div>
+        <canvas id="map" tabindex="0" aria-label="Earthquake map. Click to move the query center or use the arrow keys."></canvas>
+        <div class="legend"><span>Catalog</span><span>In filter</span><span>Nearest 5</span><small>Click map to move center</small></div>
+      </section>
+      <section class="controls">
+        <h2>Time window <span>UTC</span></h2>
+        <div class="segments" id="windows">
+          <button data-hours="1">1 h</button><button data-hours="24">1 day</button>
+          <button data-hours="720" aria-pressed="true">30 days</button><button data-hours="8784">Year</button>
+        </div>
+        <label for="start">Start <output id="date"></output></label>
+        <input type="range" id="start" value="1968" min="0" max="8064" step="1">
+        <label for="mag">Min. magnitude <output id="threshold"></output></label>
+        <input type="range" id="mag" min="2.5" max="7" step="0.1" value="3.5">
+        <label for="radius">Search radius <output id="distance"></output></label>
+        <input type="range" id="radius" min="50" max="5000" step="50" value="1000">
+        <p class="total"><strong id="within">—</strong> events inside the circle</p>
+        <p class="muted" id="filter"></p>
+      </section>
+    </div>
+    <div class="results">
+      <section class="explain">
+        <h2>Nearest-neighbor plan <b id="plan">—</b></h2>
+        <p id="why"></p>
+        <div class="stack"><i></i><i></i><i></i></div>
+        <div id="stats">
+          <div>Time / value<br><strong id="filtered">—</strong></div>
+          <div>Spatial pruning<br><strong id="outside">—</strong></div>
+          <div>Inspected<br><strong id="read">—</strong></div>
+        </div>
+        <p class="muted" id="work"></p>
+      </section>
+      <section>
+        <h2>Nearest events <span>Any distance</span></h2>
+        <table><thead><tr><th>USGS event</th><th>UTC</th><th>Mag.</th><th>km</th></tr></thead><tbody id="events"></tbody></table>
+      </section>
+    </div>
+    <footer>Source of seismic data: U.S. Geological Survey, 2024 catalog, M ≥ 2.5. Land from Natural Earth. Spherical distance model. Historical data for software experiments.</footer>
+  </main>
+</body>
+</html>

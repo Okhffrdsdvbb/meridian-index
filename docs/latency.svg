@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="478" viewBox="0 0 1030 478" role="img" aria-labelledby="title desc">
+<title id="title">Which plan wins at a million points?</title>
+<desc id="desc">Median query time on a log scale. See the CSV for all measurements.</desc>
+<rect width="100%" height="100%" rx="12" fill="#f6f6f0"/>
+<g font-family="Arial, sans-serif" fill="#163233">
+<text x="36" y="45" font-size="25" font-weight="bold">A different plan for each time window</text>
+<text x="36" y="76" font-size="16">1,000,000 synthetic events · k = 10 · median query time in µs · lower is better</text>
+<circle cx="192" cy="116" r="6" fill="#657f84"/>
+<text x="205" y="121" font-size="16">Time scan</text>
+<circle cx="375" cy="116" r="6" fill="#b76014"/>
+<text x="388" y="121" font-size="16">Spatial tree</text>
+<circle cx="558" cy="116" r="6" fill="#6258a7"/>
+<text x="571" y="121" font-size="16">Hybrid tree</text>
+<circle cx="741" cy="116" r="6" fill="#007e68"/>
+<text x="754" y="121" font-size="16">Adaptive</text>
+<path d="M192.0 141V415" stroke="#c9d1c9" stroke-dasharray="4 4"/>
+<text x="192.0" y="446" text-anchor="middle" font-size="15">1</text>
+<path d="M376.0 141V415" stroke="#c9d1c9" stroke-dasharray="4 4"/>
+<text x="376.0" y="446" text-anchor="middle" font-size="15">10</text>
+<path d="M560.0 141V415" stroke="#c9d1c9" stroke-dasharray="4 4"/>
+<text x="560.0" y="446" text-anchor="middle" font-size="15">100</text>
+<path d="M744.0 141V415" stroke="#c9d1c9" stroke-dasharray="4 4"/>
+<text x="744.0" y="446" text-anchor="middle" font-size="15">1,000</text>
+<path d="M928.0 141V415" stroke="#c9d1c9" stroke-dasharray="4 4"/>
+<text x="928.0" y="446" text-anchor="middle" font-size="15">10,000</text>
+<text x="36" y="179" font-size="18">1 hour</text>
+<path d="M192 173H928" stroke="#d4dbd3"/>
+<circle cx="274.28" cy="153.5" r="5" fill="#657f84"><title>Time scan · 2.8 µs</title></circle>
+<circle cx="725.51" cy="166.5" r="5" fill="#b76014"><title>Spatial tree · 793.4 µs</title></circle>
+<circle cx="504.29" cy="179.5" r="5" fill="#6258a7"><title>Hybrid tree · 49.8 µs</title></circle>
+<circle cx="312.19" cy="192.5" r="6" fill="#007e68"><title>Adaptive · 4.5 µs</title></circle>
+<text x="324.19" y="197.5" font-size="15" font-weight="bold" fill="#007e68">4.5</text>
+<text x="36" y="249" font-size="18">1 day</text>
+<path d="M192 243H928" stroke="#d4dbd3"/>
+<circle cx="351.94" cy="223.5" r="5" fill="#657f84"><title>Time scan · 7.4 µs</title></circle>
+<circle cx="448.26" cy="236.5" r="5" fill="#b76014"><title>Spatial tree · 24.7 µs</title></circle>
+<circle cx="268.36" cy="249.5" r="5" fill="#6258a7"><title>Hybrid tree · 2.6 µs</title></circle>
+<circle cx="258.56" cy="262.5" r="6" fill="#007e68"><title>Adaptive · 2.3 µs</title></circle>
+<text x="270.56" y="267.5" font-size="15" font-weight="bold" fill="#007e68">2.3</text>
+<text x="36" y="319" font-size="18">30 days</text>
+<path d="M192 313H928" stroke="#d4dbd3"/>
+<circle cx="621.54" cy="293.5" r="5" fill="#657f84"><title>Time scan · 216.0 µs</title></circle>
+<circle cx="289.79" cy="306.5" r="5" fill="#b76014"><title>Spatial tree · 3.4 µs</title></circle>
+<circle cx="274.28" cy="319.5" r="5" fill="#6258a7"><title>Hybrid tree · 2.8 µs</title></circle>
+<circle cx="287.41" cy="332.5" r="6" fill="#007e68"><title>Adaptive · 3.3 µs</title></circle>
+<text x="299.41" y="337.5" font-size="15" font-weight="bold" fill="#007e68">3.3</text>
+<text x="36" y="389" font-size="18">Full year</text>
+<path d="M192 383H928" stroke="#d4dbd3"/>
+<circle cx="862.16" cy="363.5" r="5" fill="#657f84"><title>Time scan · 4,386.9 µs</title></circle>
+<circle cx="337.80" cy="376.5" r="5" fill="#b76014"><title>Spatial tree · 6.2 µs</title></circle>
+<circle cx="428.13" cy="389.5" r="5" fill="#6258a7"><title>Hybrid tree · 19.2 µs</title></circle>
+<circle cx="345.18" cy="402.5" r="6" fill="#007e68"><title>Adaptive · 6.8 µs</title></circle>
+<text x="357.18" y="407.5" font-size="15" font-weight="bold" fill="#007e68">6.8</text>
+<text x="36" y="446" font-size="14">Log scale</text>
+</g>
+</svg>
