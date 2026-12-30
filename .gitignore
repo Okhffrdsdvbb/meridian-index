@@ -1,0 +1,10 @@
+/build*/
+/out/
+/data/
+/.cache/
+__pycache__/
+*.mri
+*.pyc
+.vscode/
+.idea/
+.DS_Store
