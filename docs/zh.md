@@ -6,7 +6,13 @@
 
 ![2024 年地震目录与查询计划](explorer.png)
 
-## 在 Windows 上运行
+## 直接体验
+
+[下载单文件地图](https://github.com/Okhffrdsdvbb/meridian-index/releases/latest/download/meridian-offline.html)，保存后用新版 Edge、Chrome 或 Firefox 打开。无需安装 Python 或编译器。浏览器通过 WebAssembly 执行同一套 C++ 查询代码。打开文件、切换筛选条件都不需要联网，点击事件编号会跳转到 USGS 网站。
+
+原生版和浏览器版会对照运行 256 组查询。每组都检查最近邻、半径计数、计划选择和行数统计。详见[构建与对照测试](browser.md)。
+
+## 在 Windows 上编译原生版本
 
 安装 Git、CMake、支持 C++20 的编译器、Ninja 和 Python 3.10 以上版本。在已配置 MinGW 的 PowerShell 中执行以下命令。MSVC 用户可省略 `-G Ninja`，并在构建和测试时指定 Release 配置。
 

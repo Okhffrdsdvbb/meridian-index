@@ -10,11 +10,7 @@ const wrap = x => ((x + 180) % 360 + 360) % 360 - 180;
 const params = () => ({lon, lat, from: Jan + Number($('start').value) * hour, hours,
   min: Number($('mag').value), km: Number($('radius').value)});
 
-async function read(path) {
-  const res = await fetch(path);
-  if (!res.ok) throw new Error('Query failed (' + res.status + ')');
-  return res.json();
-}
+let catalog;
 
 function draw() {
   if (!points || !answer) return;
@@ -86,8 +82,12 @@ function draw() {
   const r = p.km / 6371.0088, phi = lat * degree;
   for (let i = 0; i <= 240; i++) {
     const b = i * 2 * Math.PI / 240;
-    const y = Math.asin(Math.sin(phi)*Math.cos(r) + Math.cos(phi)*Math.sin(r)*Math.cos(b));
-    const dx = Math.atan2(Math.sin(b)*Math.sin(r)*Math.cos(phi), Math.cos(r)-Math.sin(phi)*Math.sin(y));
+    // Rotate the unit vector in a local north/east frame. Unlike the usual
+    // longitude formula this remains well-defined when the center is a pole.
+    const sinY = Math.sin(phi)*Math.cos(r) + Math.cos(phi)*Math.sin(r)*Math.cos(b);
+    const y = Math.asin(Math.max(-1, Math.min(1, sinY)));
+    const dx = Math.atan2(Math.sin(b)*Math.sin(r),
+                          Math.cos(phi)*Math.cos(r)-Math.sin(phi)*Math.sin(r)*Math.cos(b));
     circle.push([lon + dx/degree, y/degree]);
   }
   ctx.strokeStyle = '#ffbe73';
@@ -115,7 +115,7 @@ function render() {
   const {nearest, circle, rows} = answer;
   const w = nearest.work;
   const share = (100 * nearest.eligible_by_time / rows).toFixed(nearest.eligible_by_time < 20 ? 3 : 1);
-  $('status').textContent = fmt(rows) + ' events  /  C++ index ready';
+  $('status').textContent = fmt(rows) + ' events  /  ' + catalog.engine + ' index ready';
   $('coords').textContent = Math.abs(lat).toFixed(2) + '°' + (lat < 0 ? 'S' : 'N') + '   ' +
       Math.abs(lon).toFixed(2) + '°' + (lon < 0 ? 'W' : 'E');
   $('within').textContent = fmt(circle.matches);
@@ -160,7 +160,7 @@ async function update() {
   $('threshold').textContent = q.min.toFixed(1);
   $('distance').textContent = fmt(q.km) + ' km';
   try {
-    const result = await read('/query?' + new URLSearchParams(q));
+    const result = await catalog.query(q);
     if (current === revision) { answer = result; render(); }
   } catch (error) {
     $('status').textContent = error.message;
@@ -181,7 +181,7 @@ function bind() {
   canvas.onclick = e => {
     const box = canvas.getBoundingClientRect();
     lon = wrap(150 + 360 * ((e.clientX-box.left)/box.width - 0.5));
-    lat = 90 - 180 * (e.clientY-box.top) / box.height;
+    lat = Math.max(-90, Math.min(90, 90 - 180 * (e.clientY-box.top) / box.height));
     update();
   };
   canvas.onkeydown = e => {
@@ -194,8 +194,9 @@ function bind() {
   window.onresize = draw;
 }
 
-Promise.all([read('/land.json'), read('/points')]).then(data => {
-  [land, points] = data;
+openCatalog().then(source => {
+  catalog = source;
+  ({land, points} = source);
   bind();
   update();
 }).catch(e => { $('status').textContent = e.message; });

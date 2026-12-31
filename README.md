@@ -9,7 +9,13 @@ Ask for the nearest five earthquakes in one hour, then change the window to a ye
 
 ![The offline explorer querying 24,954 USGS earthquake events](docs/explorer.png)
 
-## Try it locally
+## Try the map offline
+
+[Download the single HTML file](https://github.com/Okhffrdsdvbb/meridian-index/releases/latest/download/meridian-offline.html) and open it in a modern browser. It runs the same C++ index compiled to WebAssembly. The data, land outlines and query engine are embedded. No server or package installation is needed. [Build and verify the bundle](docs/browser.md).
+
+Start with **Date line → Year** and look for 1,555 events inside the circle. Switch to **1 h**. The nearest-neighbor plan changes from `spatial` to `time_slice`.
+
+## Build the native version
 
 The library uses the C++ standard library. The map and independent reference tests use Python 3.10+ with no pip installs. A frozen catalog and land outlines are included.
 

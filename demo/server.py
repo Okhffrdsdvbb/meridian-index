@@ -78,6 +78,7 @@ def make_handler(engine):
     assets = {"/": ("index.html", "text/html; charset=utf-8"),
               "/style.css": ("style.css", "text/css"),
               "/app.js": ("app.js", "text/javascript"),
+              "/http.js": ("http.js", "text/javascript"),
               "/globe.svg": ("globe.svg", "image/svg+xml"),
               "/land.json": ("assets/land.json", "application/json")}
 

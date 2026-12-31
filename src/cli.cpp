@@ -1,5 +1,6 @@
 #include "meridian/index.hpp"
 #include "csv.hpp"
+#include "response.hpp"
 
 #include <iomanip>
 #include <iostream>
@@ -32,13 +33,6 @@ void info(const Index& idx) {
               << ",\"time_weight\":" << idx.options().time_weight << "}\n";
 }
 
-void finish(const Work& w) {
-    std::cout << ",\"work\":{\"nodes_tested\":" << w.nodes_tested
-              << ",\"filtered\":" << w.filtered << ",\"outside\":" << w.outside
-              << ",\"summarized\":" << w.summarized << ",\"inspected\":" << w.inspected
-              << ",\"distances\":" << w.distances << "}}\n";
-}
-
 void query(const Index& idx, const Args& args, const Catalog* catalog = nullptr) {
     if (args.size() != 4 && args.size() != 6 && args.size() != 8)
         throw std::invalid_argument("wrong number of query fields");
@@ -53,34 +47,17 @@ void query(const Index& idx, const Args& args, const Catalog* catalog = nullptr)
         f.maximum = number<double>(args[7]);
     }
     if (args[0] == "count") {
-        const auto result = idx.count(p, number<double>(args[3]), f);
-        std::cout << "{\"matches\":" << result.matches;
-        finish(result.work);
+        io::write_count(std::cout, idx.count(p, number<double>(args[3]), f));
     } else if (args[0] == "knn") {
         const auto k = number<std::size_t>(args[3]);
-        Neighbors result;
         if (catalog) {
-            auto planned = catalog->nearest(p, k, f);
-            std::cout << "{\"plan\":\"" << name(planned.decision.plan)
-                      << "\",\"eligible_by_time\":" << planned.decision.eligible_by_time << ',';
-            result = std::move(planned.result);
+            const auto planned = catalog->nearest(p, k, f);
+            io::write_neighbors(std::cout, planned.result, &planned.decision);
         } else {
-            result = idx.nearest(p, k, f);
-            std::cout << '{';
+            io::write_neighbors(std::cout, idx.nearest(p, k, f));
         }
-        std::cout << "\"hits\":[";
-        bool first = true;
-        for (const auto& [e, d] : result.hits) {
-            if (!first) std::cout << ',';
-            first = false;
-            // Strings preserve all 64 bits in JavaScript clients.
-            std::cout << "{\"id\":\"" << e.id << "\",\"time_ms\":\"" << e.time_ms
-                      << "\",\"lon\":" << e.location.lon << ",\"lat\":" << e.location.lat
-                      << ",\"value\":" << e.value << ",\"km\":" << d << '}';
-        }
-        std::cout << ']';
-        finish(result.work);
     } else throw std::invalid_argument("unknown query");
+    std::cout << '\n';
 }
 } // namespace
 
